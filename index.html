@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142f3e">
+  <title>Layout Atlas · Anno 1404</title>
+  <link rel="icon" href="rose.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="harbor.png" as="image">
+  <script src="cities.js" defer></script>
+  <script src="production.js" defer></script>
+  <script src="supply.js" defer></script>
+  <script src="miniature.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="plan.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="#layouts" aria-label="Anno 1404 home"><img src="rose.svg" width="44" height="44" alt=""><span>ANNO <b>1404</b></span></a>
+    <nav aria-label="Main">
+      <a href="#layouts" id="nav-layouts"><i data-ico="library"></i>Layouts</a>
+      <a href="#calculator" id="nav-calculator"><i data-ico="calc"></i>Calculator</a>
+      <a href="#saved" id="nav-saved"><i data-ico="save"></i>Saved <span id="saveCount"></span></a>
+    </nav>
+    <button id="guide"><i data-ico="book"></i>Guide</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1 id="title">Layout Atlas</h1>
+      <p id="subtitle">28 city and production layouts for Anno 1404.</p>
+      <label class="search" id="searchBox">
+        <i data-ico="search"></i><input type="search" id="search" placeholder="Search layouts, buildings, or goods…" aria-label="Search layouts, buildings, or goods" autocomplete="off" spellcheck="false"><kbd>/</kbd>
+      </label>
+    </div>
+  </section>
+  <section class="wrap library" id="library">
+    <div class="filters">
+      <div class="seg" id="stage" role="group" aria-label="Game stage"></div>
+      <div class="secondary">
+        <label class="select"><i data-ico="globe"></i><select id="region" aria-label="Region"><option value="">All regions</option><option>Occident</option><option>Orient</option></select><i data-ico="down"></i></label>
+        <label class="select"><i data-ico="layers"></i><select id="type" aria-label="Layout type"><option value="">All types</option><option>Residential</option><option>Production</option><option>Farming</option></select><i data-ico="down"></i></label>
+        <div class="seg" id="view" role="group" aria-label="View">
+          <button data-view="grid" title="Grid view" aria-label="Grid view"><i data-ico="grid"></i></button>
+          <button data-view="list" title="List view" aria-label="List view"><i data-ico="list"></i></button>
+        </div>
+      </div>
+    </div>
+    <div id="found" hidden><span id="howMany" role="status"></span><button class="link" id="clear">Clear filters</button></div>
+    <div id="cards"></div>
+    <div id="empty" hidden></div>
+  </section>
+  <section class="wrap" id="calculator" hidden></section>
+</main>
+<footer class="wrap"><span>Anno 1404 · Base game &amp; Venice</span><button id="sources">Guide &amp; sources</button></footer>
+<dialog id="reader" aria-labelledby="dialog-title"></dialog>
+<div role="status" id="toast"></div>
+</body>
+</html>
